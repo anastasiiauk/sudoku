@@ -1,11 +1,12 @@
 import '@testing-library/jest-dom/vitest';
 
-// jsdom has no `matchMedia`. Derive `matches` from `window.innerWidth` so tests
-// can drive responsive breakpoints by setting `window.innerWidth` before render.
-// Only `(min-width: Npx)` / `(max-width: Npx)` queries are supported; anything
-// else reports no match so an unsupported query fails loudly in tests. The shim
-// never fires `change` events, so width changes after render are not observed.
-if (typeof window !== 'undefined' && typeof window.matchMedia !== 'function') {
+// Replace jsdom's `matchMedia`, which ignores an assigned `window.innerWidth`.
+// This one derives `matches` from that width so tests can drive responsive
+// breakpoints by setting it before render. Only `(min-width: Npx)` /
+// `(max-width: Npx)` queries are supported; anything else reports no match so an
+// unsupported query fails loudly in tests. The mock never fires `change` events,
+// so width changes after render are not observed.
+if (typeof window !== 'undefined') {
   window.matchMedia = (query: string): MediaQueryList => {
     const min = /\(min-width:\s*(\d+(?:\.\d+)?)px\)/.exec(query);
     const max = /\(max-width:\s*(\d+(?:\.\d+)?)px\)/.exec(query);

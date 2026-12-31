@@ -1113,7 +1113,8 @@ describe('GamePage - oversized board fit', () => {
     const transform = screen.getByTestId('board-viewport-content').style.transform;
     const scale = Number(/scale\((.+)\)/.exec(transform)?.[1]);
 
-    expect(scale).toBeCloseTo(FRAME.width / framedWidth, 10);
+    // CSS serializes numbers to six significant digits.
+    expect(scale).toBe(Number((FRAME.width / framedWidth).toPrecision(6)));
   });
 });
 
