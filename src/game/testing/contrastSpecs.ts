@@ -224,15 +224,13 @@ export const contrastPairs: ContrastPair[] = [
   ...textPairs(),
 
   // Incorrect digits render only on the error background.
-  ...THEMES.map(
-    (theme): PairInput => ({
-      label: 'incorrect text on error background',
-      fg: refFor(TEXT.incorrect, theme),
-      bg: '--cell-error-bg',
-      threshold: TEXT_AA,
-      theme,
-    })
-  ),
+  ...THEMES.map((theme): PairInput => ({
+    label: 'incorrect text on error background',
+    fg: refFor(TEXT.incorrect, theme),
+    bg: '--cell-error-bg',
+    threshold: TEXT_AA,
+    theme,
+  })),
 
   // Parity shading is the sole cue distinguishing even from odd cells, so the
   // two backgrounds need 3:1 against each other (WCAG 1.4.11).
@@ -365,65 +363,55 @@ export const contrastPairs: ContrastPair[] = [
   // won't do, because the high-contrast palettes repurpose that token as a
   // near-white/near-black body-text color, which erases the blue identity
   // separating outer clues from cell values.
-  ...THEMES.map(
-    (theme): PairInput => ({
-      label: 'board clue text vs page bg',
-      fg: '--board-clue-text',
-      bg: '--bg-primary',
-      threshold: TEXT_AA,
-      theme,
-    })
-  ),
+  ...THEMES.map((theme): PairInput => ({
+    label: 'board clue text vs page bg',
+    fg: '--board-clue-text',
+    bg: '--bg-primary',
+    threshold: TEXT_AA,
+    theme,
+  })),
 
   // Muted text labels the secondary controls (mode switcher, erase, reveal,
   // clear all) at rest on their shared button background. The high-contrast
   // palettes override --text-muted, since dim text defeats the mode's purpose.
-  ...THEMES.map(
-    (theme): PairInput => ({
-      label: 'muted text on button bg',
-      fg: '--text-muted',
-      bg: '--bg-secondary',
-      threshold: TEXT_AA,
-      theme,
-    })
-  ),
+  ...THEMES.map((theme): PairInput => ({
+    label: 'muted text on button bg',
+    fg: '--text-muted',
+    bg: '--bg-secondary',
+    threshold: TEXT_AA,
+    theme,
+  })),
 
   // The overused-edge toast names the offending symbol in accent-red body text
   // on the secondary surface, so it must clear the 4.5:1 text threshold (not
   // just the 3:1 graphical bar the numpad edge uses).
-  ...THEMES.map(
-    (theme): PairInput => ({
-      label: 'overused hint symbol text on toast bg',
-      fg: '--accent-red',
-      bg: '--bg-secondary',
-      threshold: TEXT_AA,
-      theme,
-    })
-  ),
+  ...THEMES.map((theme): PairInput => ({
+    label: 'overused hint symbol text on toast bg',
+    fg: '--accent-red',
+    bg: '--bg-secondary',
+    threshold: TEXT_AA,
+    theme,
+  })),
 
   // The numpad overused edge is a graphical indicator on the button face
   // (WCAG 1.4.11): it must be visible at 3:1 against the secondary button surface.
-  ...THEMES.map(
-    (theme): PairInput => ({
-      label: 'numpad overused edge on button bg',
-      fg: '--accent-red',
-      bg: '--bg-secondary',
-      threshold: UI_AA,
-      theme,
-    })
-  ),
+  ...THEMES.map((theme): PairInput => ({
+    label: 'numpad overused edge on button bg',
+    fg: '--accent-red',
+    bg: '--bg-secondary',
+    threshold: UI_AA,
+    theme,
+  })),
 
   // On color pads the button face is transparent, so the overused edge sits
   // on the surrounding control surface rather than on the chip fill.
-  ...THEMES.map(
-    (theme): PairInput => ({
-      label: 'numpad overused edge on page bg',
-      fg: '--accent-red',
-      bg: '--bg-primary',
-      threshold: UI_AA,
-      theme,
-    })
-  ),
+  ...THEMES.map((theme): PairInput => ({
+    label: 'numpad overused edge on page bg',
+    fg: '--accent-red',
+    bg: '--bg-primary',
+    threshold: UI_AA,
+    theme,
+  })),
 
   // Grid lines are graphical objects required to understand the puzzle
   // (WCAG 1.4.11): cell borders and box boundaries need 3:1 against every
@@ -489,15 +477,13 @@ export const contrastPairs: ContrastPair[] = [
   // outlines the whole puzzle against the page background. Passes in every
   // palette, so all four are gated; in high contrast it shares the
   // --box-boundary value so the frame and the box lines read as one system.
-  ...THEMES.map(
-    (theme): PairInput => ({
-      label: 'board frame vs page bg',
-      fg: '--board-frame',
-      bg: '--bg-primary',
-      threshold: UI_AA,
-      theme,
-    })
-  ),
+  ...THEMES.map((theme): PairInput => ({
+    label: 'board frame vs page bg',
+    fg: '--board-frame',
+    bg: '--bg-primary',
+    threshold: UI_AA,
+    theme,
+  })),
 
   // Greater-than inequality markers are graphical objects required to solve
   // the puzzle, so they need 3:1 (WCAG 1.4.11) against the resting cell
@@ -528,15 +514,13 @@ export const contrastPairs: ContrastPair[] = [
   // 4.5:1 against the resting base — one gold rung deeper than the 3:1
   // inequality markers in light HC. Same token rationale: --accent-yellow's
   // HC values erase the yellow identity.
-  ...THEMES.map(
-    (theme): PairInput => ({
-      label: 'cage sum on base',
-      fg: '--overlay-cage-sum',
-      bg: refFor(BASE, theme),
-      threshold: TEXT_AA,
-      theme,
-    })
-  ),
+  ...THEMES.map((theme): PairInput => ({
+    label: 'cage sum on base',
+    fg: '--overlay-cage-sum',
+    bg: refFor(BASE, theme),
+    threshold: TEXT_AA,
+    theme,
+  })),
 
   // Chain lines (see CHAIN_TOKENS above): each line needs 3:1 against the
   // resting base it crosses, and every text role needs 4.5:1 on the line

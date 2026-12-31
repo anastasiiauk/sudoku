@@ -1,0 +1,46 @@
+# Version updates run twice a month and skip releases younger than 7 days.
+# Security updates ignore both and open as soon as an advisory is published.
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: cron
+      cronjob: '0 9 1,15 * *'
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: chore
+      include: scope
+    ignore:
+      # typescript-eslint supports TypeScript below 6.1.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      # Matches the Node version CI runs, so it moves by hand with it.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+    groups:
+      # A package joins the first group that matches it.
+      react:
+        patterns: [react, react-dom, '@types/react', '@types/react-dom']
+      eslint:
+        patterns: [eslint, '@eslint/js', 'eslint-*', typescript-eslint, '@vitest/eslint-plugin']
+      vite:
+        patterns: [vite, vitest, '@vitejs/*']
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: cron
+      cronjob: '0 9 1,15 * *'
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      actions:
+        update-types: [minor, patch]
