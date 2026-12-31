@@ -84,11 +84,15 @@ export const kropki: Constraint = {
       const consecutive = isConsecutive(va, vb);
       const dbl = isDouble(va, vb);
 
-      let conflict = false;
+      let conflict: boolean;
 
-      if (dotKind === 'black') conflict = !dbl;
-      else if (dotKind === 'white') conflict = !consecutive;
-      else conflict = consecutive || dbl;
+      if (dotKind === 'black') {
+        conflict = !dbl;
+      } else if (dotKind === 'white') {
+        conflict = !consecutive;
+      } else {
+        conflict = consecutive || dbl;
+      }
 
       if (conflict) {
         conflicts.push({ cells: [a, b], constraintId: 'kropki' });
