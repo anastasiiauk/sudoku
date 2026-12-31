@@ -24,6 +24,6 @@ pnpm test
 
 ## Stack
 
-- Vite 7, React 19, TypeScript strict
+- Vite 8, React 19, TypeScript strict
 - CSS modules
 - Vitest + @testing-library/react
